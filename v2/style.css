@@ -115,3 +115,10 @@ ul,ol{list-style:none}
 
 .mail-alt{margin-top:18px;font-size:.9rem;color:var(--muted)}
 .mail-alt a{color:var(--teal);text-decoration:underline;margin:0 8px}
+
+.logos{display:flex;flex-direction:column;gap:18px;margin-top:14px}
+.logos-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px}
+.logos-row>img{height:58px;width:auto}
+.logo-pill{background:#f4f7f7;border-radius:10px;padding:10px 16px;display:flex;align-items:center}
+.logo-pill img{height:30px;width:auto}
+@media(max-width:500px){.logos-row>img{height:48px}.logo-pill img{height:26px}}
