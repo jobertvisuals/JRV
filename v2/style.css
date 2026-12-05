@@ -25,6 +25,7 @@ ul,ol{list-style:none}
 .hello{color:var(--muted);font-size:.95rem}
 .hero-text h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;color:var(--white);font-weight:700;margin:6px 0}
 .hero-text h2{font-size:1.4rem;font-weight:400;margin-bottom:14px}
+.tagline{color:var(--teal);font-weight:500;margin-bottom:4px}
 .rule{display:block;width:48px;height:2px;margin:14px 0;background:var(--teal)}
 .typed{color:var(--teal);font-weight:500}
 .typed:after{content:"|";animation:blink 1s steps(1) infinite}
