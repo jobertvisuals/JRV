@@ -15,7 +15,7 @@
   <a class="logo" href="#home">John Jobert Robredillo</a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" class="nav">
-    <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a>
+    <a href="#home">Home</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#about">About</a>
     <a href="#services">Services</a><a href="#contact">Contact</a>
   </nav>
 </header>
@@ -72,8 +72,25 @@
 
   </section>
 
+  <section id="certificates" class="section">
+    <p class="lbl">02 / Certificates</p>
+    <h2 class="title">My <span>certificates</span></h2>
+    <div class="two cert-grid" id="certGrid">
+      <article class="panel cn cert reveal">
+        <button type="button" class="ap-item" aria-label="Open: Amazon Seller VA Masterclass certificate"><img src="../images/cert-amoze.jpg" alt="Amazon Seller VA Masterclass certificate from Amoze.ph" loading="lazy"></button>
+        <h3>Amazon Seller VA Masterclass</h3>
+        <p>Amoze.ph, issued December 8, 2026</p>
+      </article>
+      <article class="panel cn cert reveal">
+        <button type="button" class="ap-item" aria-label="Open: Ultimate VA Course certificate"><img src="../images/cert-kurso.jpg" alt="Ultimate VA Course certificate from Kurso.ph" loading="lazy"></button>
+        <h3>Ultimate VA Course</h3>
+        <p>Kurso.ph, completed December 7, 2026</p>
+      </article>
+    </div>
+  </section>
+
   <section id="about" class="section">
-    <p class="lbl">02 / About</p>
+    <p class="lbl">03 / About</p>
     <h2 class="title">About <span>me</span></h2>
     <div class="two">
       <div class="panel cn reveal">
@@ -85,6 +102,7 @@
         <ul class="skills"><li>Visual storytelling</li><li>Client collaboration</li><li>Time management</li><li>Attention to detail</li><li>Handling camera gear</li></ul>
         <h3 class="sub">Certification</h3>
         <p><strong>Amazon Seller VA Masterclass</strong>, Certificate of Completion. Covers product and supplier research, listing optimization, inventory management, Amazon Sponsored Ads (PPC), and customer service.</p>
+        <p><strong>Ultimate VA Course</strong>, Kurso.ph, Certificate of Completion.</p>
       </div>
       <div class="reveal">
         <h3 class="sub">Experience</h3>
@@ -119,7 +137,7 @@
   
 
   <section id="services" class="section">
-    <p class="lbl">03 / Services</p>
+    <p class="lbl">04 / Services</p>
     <h2 class="title">My <span>services</span></h2>
     <div class="three">
       <article class="panel cn reveal"><h3>Branding and identity</h3><p>Logos and brand materials that make a business easy to recognize.</p></article>
@@ -136,7 +154,7 @@
   
 
   <section id="contact" class="section contact">
-    <p class="lbl">04 / Contact</p>
+    <p class="lbl">05 / Contact</p>
     <h2 class="title">Contact <span>me</span></h2>
     <p>Open to graphic design and layout work, and to Amazon VA, FBA product research, and A+ Content work. Based in Manila.</p>
     <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=jobertv@yahoo.com&su=Project%20inquiry&body=Hi%20Jobert%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20design%20project.%0A%0A" target="_blank" rel="noopener">Email me</a>
@@ -166,21 +184,26 @@
 </div>
 <script>
 (function(){
-  var grid=document.getElementById('apGrid'), lb=document.getElementById('apLb');
-  if(!grid||!lb) return;
+  var lb=document.getElementById('apLb');
+  if(!lb) return;
+  var img=lb.querySelector('.ap-img'), list=[], cur=0;
   var block=document.getElementById('apBlock');
-  [].slice.call(document.querySelectorAll('.filter')).forEach(function(btn){
+  var filters=[].slice.call(document.querySelectorAll('.filter'));
+  filters.forEach(function(btn){
     btn.addEventListener('click',function(){
       var f=btn.getAttribute('data-filter');
       if(block) block.classList.toggle('ap-hide', !(f==='all'||f==='ap'));
-      [].slice.call(document.querySelectorAll('.filter')).forEach(function(b){b.classList.toggle('active', b===btn);});
+      filters.forEach(function(b){b.classList.toggle('active', b===btn);});
     });
   });
-  var items=[].slice.call(grid.querySelectorAll('.ap-item')), img=lb.querySelector('.ap-img'), cur=0;
-  function show(i){cur=(i+items.length)%items.length;var t=items[cur].querySelector('img');img.src=t.src;img.alt=t.alt;}
-  function open(i){show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');}
+  function show(i){cur=(i+list.length)%list.length;var t=list[cur].querySelector('img');img.src=t.src;img.alt=t.alt;}
+  function open(group,i){list=group;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');}
   function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');}
-  items.forEach(function(b,i){b.addEventListener('click',function(){open(i);});});
+  ['apGrid','certGrid'].forEach(function(id){
+    var g=document.getElementById(id); if(!g) return;
+    var items=[].slice.call(g.querySelectorAll('.ap-item'));
+    items.forEach(function(b,i){b.addEventListener('click',function(){open(items,i);});});
+  });
   lb.querySelector('.ap-close').addEventListener('click',close);
   lb.querySelector('.ap-prev').addEventListener('click',function(){show(cur-1);});
   lb.querySelector('.ap-next').addEventListener('click',function(){show(cur+1);});

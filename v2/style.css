@@ -144,3 +144,7 @@ ul,ol{list-style:none}
 @media(max-width:900px){.ap-grid{column-count:2}}
 @media(max-width:500px){.ap-grid{column-count:1}}
 .ap-hide{display:none}
+
+/* certificates */
+.cert .ap-item{margin:0 0 14px}
+.cert h3{margin-top:2px}
