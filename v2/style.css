@@ -143,3 +143,4 @@ ul,ol{list-style:none}
 .ap-next{right:.5rem;top:50%;transform:translateY(-50%)}
 @media(max-width:900px){.ap-grid{column-count:2}}
 @media(max-width:500px){.ap-grid{column-count:1}}
+.ap-hide{display:none}
