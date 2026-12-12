@@ -40,7 +40,7 @@ ul,ol{list-style:none}
 
 .hero-photo{position:relative;display:flex;align-items:flex-end;justify-content:center}
 .hero-photo:before{content:"";position:absolute;inset:10% 0 0;background:radial-gradient(circle at 50% 60%,rgba(46,196,182,.25),transparent 65%)}
-.hero-photo img{position:relative;width:100%;max-height:600px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%);mask-image:linear-gradient(to right,transparent 0,#000 22%)}
+.hero-photo img{position:relative;width:100%;max-height:600px;object-fit:contain;object-position:bottom}
 
 .hero-bg{position:absolute;inset:0;z-index:0;display:flex;gap:12px;padding:0 12px;pointer-events:none}
 .hero-bg:after{content:"";position:absolute;inset:0;background:rgba(6,23,26,.9);z-index:1}
@@ -122,3 +122,24 @@ ul,ol{list-style:none}
 .logo-pill{background:#f4f7f7;border-radius:10px;padding:10px 16px;display:flex;align-items:center}
 .logo-pill img{height:30px;width:auto}
 @media(max-width:500px){.logos-row>img{height:48px}.logo-pill img{height:26px}}
+
+/* tagline wraps earlier so it stays clear of the photo */
+.hero-text{min-width:0}
+.tagline{max-width:30rem}
+
+/* A+ content samples */
+.ap-title{margin-top:44px}
+.ap-grid{column-count:3;column-gap:14px}
+.ap-item{display:block;width:100%;margin:0 0 14px;padding:0;background:none;border:1px solid var(--line2);border-radius:8px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.ap-item img{width:100%;transition:transform .35s}
+.ap-item:hover img{transform:scale(1.03)}
+.ap-lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9999}
+.ap-lb.open{display:flex}
+.ap-img{max-width:92vw;max-height:92vh;object-fit:contain;border-radius:6px}
+.ap-lb button{position:absolute;background:none;border:none;color:#fff;cursor:pointer;font-size:2.2rem;padding:.6rem 1rem}
+.ap-lb button:hover{color:var(--teal)}
+.ap-close{top:.5rem;right:.8rem;font-size:2.8rem}
+.ap-prev{left:.5rem;top:50%;transform:translateY(-50%)}
+.ap-next{right:.5rem;top:50%;transform:translateY(-50%)}
+@media(max-width:900px){.ap-grid{column-count:2}}
+@media(max-width:500px){.ap-grid{column-count:1}}
